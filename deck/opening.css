@@ -1,0 +1,100 @@
+/* ---------- P1 开场：干净的深蓝屏幕，题目靠左留白，右边是新形态数字教材 ---------- */
+.opening .op-top{position:absolute;left:0;right:0;top:48px;text-align:center;font-size:19px;letter-spacing:.3em;color:#6b6352;transition:opacity .5s}
+.opening .op-cam{position:absolute;inset:0;transform-origin:640px 320px;transform:scale(.58);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.opening .op-shake{position:absolute;inset:0;transform-origin:640px 720px}
+.opening[data-step="1"] .op-cam{transform:none}
+.opening[data-step="1"] .op-top{opacity:0}
+
+.op-scr{background:#05080f}
+.op-bg{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 22% 30%,#22457f 0,#132a52 48%,#0a1a36 100%)}
+.op-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 44%,rgba(240,212,142,.16),transparent 55%)}
+.op-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.op-bg path{fill:none;stroke:#c9973c;stroke-width:3;opacity:.75}
+.op-bg path.t{stroke-width:1.5;opacity:.45}
+.opening.on .op-bg{opacity:1;transition:opacity .5s .25s}
+.op-flash{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#fff;opacity:0;transform:scaleX(0)}
+.opening.on .op-flash{animation:opflash .7s ease both}
+@keyframes opflash{0%{opacity:1;transform:scaleX(0)}40%{opacity:1;transform:scaleX(1)}75%{opacity:.7;transform:scaleX(1) scaleY(60)}100%{opacity:0;transform:scaleX(1) scaleY(160)}}
+
+.op-cmd{position:absolute;left:380px;top:300px;font-family:var(--num);font-size:34px;font-weight:500;color:#f0d48e;display:flex;align-items:center;gap:6px;white-space:pre;transition:opacity .3s,transform .3s}
+.op-cmd i{width:16px;height:34px;background:#f0d48e;animation:opblink 1s steps(1) infinite;opacity:0}
+.opening.on .op-cmd i{opacity:1}
+@keyframes opblink{50%{visibility:hidden}}
+.opening.kicked .op-cmd{opacity:0;transform:translateY(30px) rotate(4deg)}
+
+.op-head{position:absolute;left:76px;top:52px;display:flex;align-items:center;gap:14px;font-size:20px;color:#c9d4e8;letter-spacing:.14em;opacity:0}
+.op-head img{width:46px;height:46px;border-radius:50%;background:#f4ecda;padding:3px}
+.op-title{position:absolute;left:66px;top:120px;font-family:var(--serif);font-weight:900;font-size:124px;line-height:1.1;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.op-title span{display:inline-block;opacity:0}
+.op-title .sp{width:30px}
+.op-title .hl2{background:linear-gradient(180deg,#f6dc96,#c9973c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.op-motto{position:absolute;left:76px;top:282px;height:58px;padding:0 30px;display:flex;align-items:center;border:2px solid #c9973c;border-radius:30px;background:rgba(10,26,54,.6);
+  font-family:var(--serif);font-weight:900;font-size:32px;letter-spacing:.08em;color:#f0d48e;opacity:0}
+.op-sub{position:absolute;left:78px;top:366px;font-size:25px;color:#fff;letter-spacing:.04em;opacity:0}
+.op-rule{position:absolute;left:78px;top:416px;width:560px;height:2px;background:linear-gradient(90deg,#c9973c,transparent);transform-origin:left;transform:scaleX(0)}
+.op-rows{position:absolute;left:76px;top:438px;display:flex;flex-direction:column;gap:12px}
+.op-rows div{display:flex;align-items:center;gap:14px;font-size:20px;color:#9fb0cc;opacity:0;white-space:nowrap}
+.op-rows .ci{width:40px;height:40px;background:transparent;box-shadow:inset 0 0 0 2px #c9973c;color:#f0d48e}
+.op-rows b{color:#fff;font-weight:700;margin-left:4px}
+.op-book{position:absolute;left:712px;top:118px;width:470px;opacity:0;perspective:1200px}
+.op-book .tab{width:470px;height:264px;padding:10px;border-radius:16px;background:linear-gradient(160deg,#2b313d,#14181f);box-shadow:0 30px 50px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;transform:rotateY(-14deg) rotateZ(1.5deg)}
+.op-book .tab img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.op-book .lab{position:absolute;left:120px;top:296px;height:46px;padding:0 24px;display:flex;align-items:center;gap:10px;border-radius:24px;background:linear-gradient(180deg,#f1d68f,#c9973c);color:#2a1a04;font-size:22px;letter-spacing:.06em}
+.op-book .lab .ic{width:26px;height:26px}
+
+.opening.kicked .op-title span{animation:opdrop 1.1s both}
+.op-title span:nth-child(1){animation-delay:.00s!important}.op-title span:nth-child(2){animation-delay:.08s!important}
+.op-title span:nth-child(4){animation-delay:.2s!important}.op-title span:nth-child(6){animation-delay:.12s!important}.op-title span:nth-child(7){animation-delay:.28s!important}
+@keyframes opdrop{
+  0%{opacity:1;transform:translateY(-520px) rotate(-8deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  55%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  72%{transform:translateY(-46px) rotate(2deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  86%{transform:translateY(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  93%{transform:translateY(-12px)}
+  100%{opacity:1;transform:none}}
+@keyframes opbook{from{opacity:0;transform:translateX(220px) rotate(6deg)}60%{opacity:1}to{opacity:1;transform:none}}
+.opening.kicked .op-motto{animation:fadeup .6s ease .8s both}
+.opening.kicked .op-sub{animation:fadeup .6s ease 1.05s both}
+.opening.kicked .op-rule{animation:oprule .7s ease 1.2s both}
+@keyframes oprule{to{transform:scaleX(1)}}
+.opening.kicked .op-rows div:nth-child(1){animation:fadeup .5s ease 1.35s both}
+.opening.kicked .op-rows div:nth-child(2){animation:fadeup .5s ease 1.5s both}
+.opening.kicked .op-rows div:nth-child(3){animation:fadeup .5s ease 1.65s both}
+.opening.kicked .op-head{animation:fadeup .6s ease 1.8s both}
+.opening.kicked .op-book{animation:opbook 1s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.op-bot{position:absolute;left:0;top:0;width:108px;height:96px;transform-origin:50% 100%;opacity:0;z-index:5;transition:opacity .25s;filter:drop-shadow(0 6px 4px rgba(40,30,20,.25))}
+.op-bot svg{width:100%;height:100%;display:block}
+.opening[data-step="1"] .op-bot{opacity:0!important;transition:opacity .3s}
+
+.opening.done .op-bg{opacity:1;transition:none}
+.opening.done .op-cmd{opacity:0}
+.opening.done .op-title span,.opening.done .op-motto,.opening.done .op-sub,.opening.done .op-rows div,.opening.done .op-head,.opening.done .op-book{opacity:1;animation:none;transform:none}
+.opening.done .op-rule{transform:none;animation:none}
+.opening.done .op-flash{display:none}
+
+/* ---------- P19 结尾 ---------- */
+.end-pg{background:radial-gradient(ellipse at 25% 30%,#22457f 0,#132a52 50%,#0a1a36 100%)!important}
+.end-crt{position:absolute;inset:0;transform-origin:50% 50%}
+.end-t{position:absolute;left:96px;top:96px;font-family:var(--serif);font-weight:900;font-size:58px;line-height:1.35;letter-spacing:.04em;
+  background:linear-gradient(180deg,#f6dc96,#c9973c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide.active .end-t{animation:hlin .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.end-l{position:absolute;left:100px;top:300px;display:flex;flex-direction:column;gap:20px;font-size:26px;color:#fff}
+.end-l div{display:flex;align-items:center;gap:16px}
+.end-l i{width:12px;height:12px;transform:rotate(45deg);background:#c9973c}
+.end-cap{position:absolute;left:820px;top:112px;width:330px;text-align:center;font-family:var(--serif);font-weight:900;font-size:26px;color:#f0d48e}
+.end-cap small{display:block;font-family:var(--zh);font-weight:700;font-size:18px;color:#c9d4e8;margin-top:6px}
+.end-qr{left:890px;top:200px;width:190px;height:190px;z-index:3;transition:translate .8s cubic-bezier(.6,0,.2,1),scale .8s cubic-bezier(.6,0,.2,1)}
+.end-thx{position:absolute;left:0;right:0;top:470px;text-align:center;font-family:var(--serif);font-weight:900;font-size:34px;letter-spacing:.2em;color:#f0d48e;opacity:0;transition:opacity .8s .9s}
+.end-line{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#fff;opacity:0;transform:scaleX(0)}
+.end-bot{position:absolute;left:0;top:0;width:96px;height:85px;z-index:30;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}
+.end-bot svg{width:100%;height:100%;display:block}
+/* 关屏：内容先压成一条线，再缩成一个点；二维码留下来移到正中 */
+.ending.off .end-crt{animation:crt .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes crt{0%{transform:none;filter:none}50%{transform:scale(1,.006);filter:brightness(3)}100%{transform:scale(0,.006);filter:brightness(3)}}
+.ending.off .end-line{animation:crtline .9s ease forwards}
+@keyframes crtline{0%{opacity:0}30%{opacity:1;transform:scaleX(1)}70%{opacity:1;transform:scaleX(.02)}100%{opacity:0;transform:scaleX(0)}}
+.ending.off .page{background:#05080f!important;transition:background .4s .45s}
+.ending.off .end-qr{translate:-366px -10px;scale:1.05}
+.ending.off .end-thx{opacity:1}

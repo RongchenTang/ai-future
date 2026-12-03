@@ -1,0 +1,21 @@
+/* 播放引擎的基础样式（与风格无关；风格写在 theme.css） */
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#deck{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+#deck>.slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+#deck>.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide .notes{display:none}
+.step{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease}
+.step.shown{opacity:1;transform:none}
+body.blank #deck{visibility:hidden}
+#timerbar{position:fixed;left:0;bottom:0;height:4px;width:0;background:#3b6cff;display:none;z-index:9}
+#timerbar.over{background:#ff4d3a}
+body.show-timer #timerbar{display:block}
+/* 讲者视图 */
+body.presenter-mode #deck{display:none}
+body.presenter-mode{background:#111;color:#eee;overflow:auto}
+#presenter{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;padding:24px 32px}
+#presenter .p-top{display:flex;gap:28px;align-items:baseline;font-size:18px;border-bottom:1px solid #333;padding-bottom:12px;flex-wrap:wrap}
+#presenter .p-top b{font-size:24px}
+#presenter .late{color:#ff6b57;font-weight:700}
+#presenter .p-notes{font-size:26px;line-height:1.75;margin:22px 0}
+#presenter .p-next{font-size:17px;color:#999;border-top:1px solid #333;padding-top:12px}
